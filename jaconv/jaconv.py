@@ -413,19 +413,19 @@ def kana2alphabet(text):
     text = text.replace('ゔ', 'vu')
     text = text.replace('ヵ', 'ka')  # Strictly, it's kanji, not kana.
     text = _convert(text, KANA2HEP)
-    while 'っ' in text:
-        chars = list(text)
-        tsu_pos = chars.index('っ')
-        if len(chars) <= tsu_pos + 1:
-            return ''.join(chars[:-1]) + 'xtsu'
-        if tsu_pos == 0:
-            chars[tsu_pos] = 'xtsu'
-        elif chars[tsu_pos + 1] == 'っ':
-            chars[tsu_pos] = 'xtsu'
+    if 'っ' not in text:
+        return text
+
+    chars = list(text)
+    for i, char in enumerate(chars):
+        if char != 'っ':
+            continue
+        if i == 0 or i == len(chars) - 1 or chars[i + 1] == 'っ':
+            chars[i] = 'xtsu'
         else:
-            chars[tsu_pos] = chars[tsu_pos + 1]
-        text = ''.join(chars)
-    return text
+            chars[i] = chars[i + 1]
+
+    return ''.join(chars)
 
 
 def kata2alphabet(text):
