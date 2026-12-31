@@ -154,6 +154,10 @@ def test_kana2alphabet():
     # Valid 拗音 patterns should still work
     assert jaconv.kana2alphabet('きゅ') == 'kyu'
     assert jaconv.kana2alphabet('りゅう') == 'ryuu'
+    assert jaconv.kana2alphabet('ちぇしぇじぇ') == 'chesheje'
+    assert jaconv.kana2alphabet('ぢゃぢゅぢょ') == 'jajujo'
+    assert jaconv.kana2alphabet('まっちぇ') == 'macche'
+    assert jaconv.kata2alphabet('チェック') == 'chekku'
 
     # Small ka/ke must not leak into the output as raw kana.
     # The katakana small ka was already handled (ヵ -> ka); its small-ke
