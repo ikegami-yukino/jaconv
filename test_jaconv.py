@@ -207,6 +207,8 @@ def test_alphabet2kana():
     assert jaconv.alphabet2kana('siba') == 'しば'
     assert jaconv.alphabet2kana('shiba') == 'しば'
     assert jaconv.alphabet2kana('hannei') == 'はんえい'
+    assert jaconv.alphabet2kana('sofutowea') == 'そふとうぇあ'
+    assert jaconv.alphabet2kana('kwe-sa-') == 'くぇーさー'
 
 
 def test_alphabet2julius():
