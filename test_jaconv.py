@@ -52,6 +52,16 @@ def test_hira2kata():
     _compare(jaconv.hira2kata, HIRAGANA, FULL_KANA)
 
 
+def test_ignore_without_conversion():
+    # Characters that are not converted anyway should be accepted in ignore
+    assert jaconv.hira2kata('まどか', ignore='円') == 'マドカ'
+    assert jaconv.kata2hira('マミ', ignore='み') == 'まみ'
+    assert jaconv.h2z('abcｱ', ignore='a') == 'abcア'
+    assert jaconv.z2h('ＡＢア', ignore='Ａ') == 'ＡＢｱ'
+    # Repeated characters
+    assert jaconv.hira2kata('まどまぎ', ignore='どど') == 'マどマギ'
+
+
 def test_hira2hkata():
     assert jaconv.hira2hkata('ともえまみ') == 'ﾄﾓｴﾏﾐ'
     assert jaconv.hira2hkata('ともえまみ', ignore='み') == 'ﾄﾓｴﾏみ'

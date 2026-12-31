@@ -34,7 +34,7 @@ consonants = frozenset('sdfghjklqwrtypzxcvbnm')
 
 def _exclude_ignorechar(ignore, conv_map):
     for character in map(ord, ignore):
-        del conv_map[character]
+        conv_map.pop(character, None)
     return conv_map
 
 
