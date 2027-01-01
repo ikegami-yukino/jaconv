@@ -598,7 +598,7 @@ def alphabet2kana(text):
     text = text.replace('ya', 'や').replace('yu', 'ゆ').replace('yo', 'よ')
     text = text.replace('ye', 'いぇ')
     text = text.replace('wa', 'わ').replace('wi', 'うぃ').replace('wyi', 'ゐ')
-    text = text.replace('wu', 'う').replace('wo', 'を')
+    text = text.replace('wu', 'う').replace('we', 'うぇ').replace('wo', 'を')
     text = text.replace('oh', 'おお')
     text = text.replace('xa', 'ぁ').replace('xi', 'ぃ').replace('xu', 'ぅ')
     text = text.replace('xe', 'ぇ').replace('xo', 'ぉ')
