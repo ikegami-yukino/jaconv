@@ -227,7 +227,6 @@ def h2z(text, ignore='', kana=True, ascii=False, digit=False):
                 text = text.replace(source, target)
         return text
 
-
     if ascii:
         if digit:
             if kana:
