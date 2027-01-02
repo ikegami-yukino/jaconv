@@ -193,19 +193,40 @@ def h2z(text, ignore='', kana=True, ascii=False, digit=False):
 
     def _conv_dakuten(text):
         """Convert Hankaku Dakuten Kana to Zenkaku Dakuten Kana"""
-        text = text.replace('ｶﾞ', 'ガ').replace('ｷﾞ', 'ギ')
-        text = text.replace('ｸﾞ', 'グ').replace('ｹﾞ', 'ゲ')
-        text = text.replace('ｺﾞ', 'ゴ').replace('ｻﾞ', 'ザ')
-        text = text.replace('ｼﾞ', 'ジ').replace('ｽﾞ', 'ズ')
-        text = text.replace('ｾﾞ', 'ゼ').replace('ｿﾞ', 'ゾ')
-        text = text.replace('ﾀﾞ', 'ダ').replace('ﾁﾞ', 'ヂ')
-        text = text.replace('ﾂﾞ', 'ヅ').replace('ﾃﾞ', 'デ')
-        text = text.replace('ﾄﾞ', 'ド').replace('ﾊﾞ', 'バ')
-        text = text.replace('ﾋﾞ', 'ビ').replace('ﾌﾞ', 'ブ')
-        text = text.replace('ﾍﾞ', 'ベ').replace('ﾎﾞ', 'ボ')
-        text = text.replace('ﾊﾟ', 'パ').replace('ﾋﾟ', 'ピ')
-        text = text.replace('ﾌﾟ', 'プ').replace('ﾍﾟ', 'ペ')
-        return text.replace('ﾎﾟ', 'ポ').replace('ｳﾞ', 'ヴ')
+        pairs = (
+            ('ｶﾞ', 'ガ'),
+            ('ｷﾞ', 'ギ'),
+            ('ｸﾞ', 'グ'),
+            ('ｹﾞ', 'ゲ'),
+            ('ｺﾞ', 'ゴ'),
+            ('ｻﾞ', 'ザ'),
+            ('ｼﾞ', 'ジ'),
+            ('ｽﾞ', 'ズ'),
+            ('ｾﾞ', 'ゼ'),
+            ('ｿﾞ', 'ゾ'),
+            ('ﾀﾞ', 'ダ'),
+            ('ﾁﾞ', 'ヂ'),
+            ('ﾂﾞ', 'ヅ'),
+            ('ﾃﾞ', 'デ'),
+            ('ﾄﾞ', 'ド'),
+            ('ﾊﾞ', 'バ'),
+            ('ﾋﾞ', 'ビ'),
+            ('ﾌﾞ', 'ブ'),
+            ('ﾍﾞ', 'ベ'),
+            ('ﾎﾞ', 'ボ'),
+            ('ﾊﾟ', 'パ'),
+            ('ﾋﾟ', 'ピ'),
+            ('ﾌﾟ', 'プ'),
+            ('ﾍﾟ', 'ペ'),
+            ('ﾎﾟ', 'ポ'),
+            ('ｳﾞ', 'ヴ'),
+        )
+        for source, target in pairs:
+            # Do not combine a pair containing an ignored character.
+            if not ignore or (source[0] not in ignore and source[1] not in ignore):
+                text = text.replace(source, target)
+        return text
+
 
     if ascii:
         if digit:

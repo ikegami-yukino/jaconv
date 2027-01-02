@@ -62,6 +62,17 @@ def test_ignore_without_conversion():
     assert jaconv.hira2kata('まどまぎ', ignore='どど') == 'マどマギ'
 
 
+def test_h2z_ignore_voiced_kana():
+    assert jaconv.h2z('ｶﾞﾊﾟ', ignore='ｶﾞ') == 'ｶﾞパ'
+    assert jaconv.h2z('ｶﾞﾊﾟ') == 'ガパ'
+    assert jaconv.h2z('ｶﾞﾊﾟｱ', ignore='ｱ') == 'ガパｱ'
+
+
+def test_h2z_ignore_semivoiced_kana():
+    assert jaconv.h2z('ｶﾞﾊﾟ', ignore='ﾊﾟ') == 'ガﾊﾟ'
+    assert jaconv.h2z('ｶﾞﾊﾟ', ignore='ﾊﾟ', kana=False) == 'ｶﾞﾊﾟ'
+
+
 def test_hira2hkata():
     assert jaconv.hira2hkata('ともえまみ') == 'ﾄﾓｴﾏﾐ'
     assert jaconv.hira2hkata('ともえまみ', ignore='み') == 'ﾄﾓｴﾏみ'
